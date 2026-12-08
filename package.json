@@ -1,0 +1,24 @@
+{
+  "name": "team-report-portal",
+  "version": "1.0.0",
+  "description": "Judibas G.O.C daily report portal: Company -> Department -> Report",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "copy-to-online": "node scripts/copy-to-postgres.js",
+    "embed-logo": "node scripts/embed-logo.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pdfkit": "^0.15.2",
+    "pg": "^8.23.1",
+    "serverless-http": "^4.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.2"
+  }
+}

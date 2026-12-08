@@ -1,0 +1,27 @@
+# Netlify: the screens are plain files in /public; the API runs as one Netlify Function.
+[build]
+  publish = "public"
+  command = "echo 'No build step needed'"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  # keep these as normal packages (pdfkit reads its font files from disk)
+  external_node_modules = ["pdfkit", "pg", "express"]
+
+# all API calls go to the function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# basic security headers for every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
